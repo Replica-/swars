@@ -205,12 +205,30 @@ jobs:
           echo "PKG_NAME=syndwarsfx-$PKG_VERSION-win32-patch" >> $GITHUB_ENV
           echo "TST_NAME=syndwarsfx-$PKG_VERSION-win32-tests" >> $GITHUB_ENV
           echo "INSTLR_NAME=syndwarsfx-$PKG_VERSION-win32-setup" >> $GITHUB_ENV
+          echo "FORK_NAME=syndwarsfx-$PKG_VERSION-win32-fork" >> $GITHUB_ENV
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.PKG_NAME }}
           path: release/pkg/**
+
+      - name: Assemble fork package with its installer
+        # The exe, DLLs and conf of this build, with a script which finds an installed SyndWarsFX
+        # (or fetches the official installer) and copies them over it
+        run: |
+          cd release
+          PKG_EXE=$(find pkg -name syndwarsfx.exe | head -n 1)
+          test -n "$PKG_EXE"
+          mkdir -p fork/syndwarsfx-fork/files
+          cp -r "$(dirname "$PKG_EXE")"/. fork/syndwarsfx-fork/files/
+          cp ../tools/install-fork.ps1 ../tools/Install-SyndWarsFX.cmd fork/syndwarsfx-fork/
+
+      - name: Upload fork package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.FORK_NAME }}
+          path: release/fork/**
 
       - name: Execute unit tests
         id: unittests

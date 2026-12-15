@@ -319,6 +319,21 @@ one folder).
 Music: rip the CD tracks to `track_{1,2,3}.ogg` into a `music` folder
 (optional).
 
+### Installing this fork over the game (Windows)
+
+The fork needs the data of an installed SyndWarsFX. The `...-win32-fork` artifact of
+the [Build workflow](https://github.com/Replica-/swars/actions/workflows/build.yaml) is a zip with the fork's exe,
+DLLs and `conf` folder (in `files`) and an installer: run `Install-SyndWarsFX.cmd`
+(or `tools/install-fork.ps1`). It
+
+* looks for the installed game: the registry key of the official installer, the usual
+  folders, the folder around the script, `-Target <folder>`; if it finds nothing it asks for the folder;
+* or downloads the official SyndWarsFX installer and starts it (it copies the data from
+  your own Syndicate Wars CD or GOG install - the game data itself cannot be downloaded),
+  then goes on;
+* copies the fork's files in, keeping the old `syndwarsfx.exe` as `syndwarsfx.exe.orig`
+  and the old `conf` as `conf.orig`; `config.ini` is not touched. `-Shortcut` adds a desktop shortcut.
+
 ### Starting the game
 
 ```
